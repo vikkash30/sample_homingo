@@ -1,0 +1,1507 @@
+[
+  {
+    "case_id": "EVAL-01",
+    "category": "Clean",
+    "description": "Clean Intra-State invoice (847130 @ 18.0%)",
+    "expected_is_compliant": true,
+    "expected_rule_ids": [],
+    "expected_verdict": "SAFE_TO_FILE",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "CLN-2026-1001",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Verified Vendor 1 Pvt Ltd",
+      "supplier_gstin": "27AAABC1000D1ZQ",
+      "buyer_gstin": "27AAACX2000F1ZX",
+      "place_of_supply": "27-Maharashtra",
+      "line_items": [
+        {
+          "description": "Enterprise Laptops",
+          "hsn_code": "847130",
+          "qty": 2,
+          "unit_price": 52000.0,
+          "taxable_value": 104000.0,
+          "cgst_rate": 9.0,
+          "sgst_rate": 9.0,
+          "igst_rate": 0.0,
+          "tax_amount": 18720.0,
+          "line_total": 122720.0
+        }
+      ],
+      "subtotal": 104000.0,
+      "total_tax": 18720.0,
+      "grand_total": 122720.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-02",
+    "category": "Clean",
+    "description": "Clean Intra-State invoice (852852 @ 18.0%)",
+    "expected_is_compliant": true,
+    "expected_rule_ids": [],
+    "expected_verdict": "SAFE_TO_FILE",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "CLN-2026-1002",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Verified Vendor 2 Pvt Ltd",
+      "supplier_gstin": "29AAABC1001D1ZL",
+      "buyer_gstin": "29AAACX2001F1ZS",
+      "place_of_supply": "29-Karnataka",
+      "line_items": [
+        {
+          "description": "LED IPS Monitors",
+          "hsn_code": "852852",
+          "qty": 5,
+          "unit_price": 14500.0,
+          "taxable_value": 72500.0,
+          "cgst_rate": 9.0,
+          "sgst_rate": 9.0,
+          "igst_rate": 0.0,
+          "tax_amount": 13050.0,
+          "line_total": 85550.0
+        }
+      ],
+      "subtotal": 72500.0,
+      "total_tax": 13050.0,
+      "grand_total": 85550.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-03",
+    "category": "Clean",
+    "description": "Clean Intra-State invoice (481910 @ 12.0%)",
+    "expected_is_compliant": true,
+    "expected_rule_ids": [],
+    "expected_verdict": "SAFE_TO_FILE",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "CLN-2026-1003",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Verified Vendor 3 Pvt Ltd",
+      "supplier_gstin": "07AAABC1002D1ZQ",
+      "buyer_gstin": "07AAACX2002F1ZX",
+      "place_of_supply": "07-Delhi",
+      "line_items": [
+        {
+          "description": "Corrugated Cartons",
+          "hsn_code": "481910",
+          "qty": 400,
+          "unit_price": 55.0,
+          "taxable_value": 22000.0,
+          "cgst_rate": 6.0,
+          "sgst_rate": 6.0,
+          "igst_rate": 0.0,
+          "tax_amount": 2640.0,
+          "line_total": 24640.0
+        }
+      ],
+      "subtotal": 22000.0,
+      "total_tax": 2640.0,
+      "grand_total": 24640.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-04",
+    "category": "Clean",
+    "description": "Clean Intra-State invoice (482010 @ 12.0%)",
+    "expected_is_compliant": true,
+    "expected_rule_ids": [],
+    "expected_verdict": "SAFE_TO_FILE",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "CLN-2026-1004",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Verified Vendor 4 Pvt Ltd",
+      "supplier_gstin": "33AAABC1003D1ZU",
+      "buyer_gstin": "33AAACX2003F1Z1",
+      "place_of_supply": "33-Tamil Nadu",
+      "line_items": [
+        {
+          "description": "Ledger Notebooks",
+          "hsn_code": "482010",
+          "qty": 150,
+          "unit_price": 90.0,
+          "taxable_value": 13500.0,
+          "cgst_rate": 6.0,
+          "sgst_rate": 6.0,
+          "igst_rate": 0.0,
+          "tax_amount": 1620.0,
+          "line_total": 15120.0
+        }
+      ],
+      "subtotal": 13500.0,
+      "total_tax": 1620.0,
+      "grand_total": 15120.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-05",
+    "category": "Clean",
+    "description": "Clean Intra-State invoice (090230 @ 5.0%)",
+    "expected_is_compliant": true,
+    "expected_rule_ids": [],
+    "expected_verdict": "SAFE_TO_FILE",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "CLN-2026-1005",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Verified Vendor 5 Pvt Ltd",
+      "supplier_gstin": "24AAABC1004D1ZS",
+      "buyer_gstin": "24AAACX2004F1ZZ",
+      "place_of_supply": "24-Gujarat",
+      "line_items": [
+        {
+          "description": "Black Tea Packs",
+          "hsn_code": "090230",
+          "qty": 80,
+          "unit_price": 320.0,
+          "taxable_value": 25600.0,
+          "cgst_rate": 2.5,
+          "sgst_rate": 2.5,
+          "igst_rate": 0.0,
+          "tax_amount": 1280.0,
+          "line_total": 26880.0
+        }
+      ],
+      "subtotal": 25600.0,
+      "total_tax": 1280.0,
+      "grand_total": 26880.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-06",
+    "category": "Clean",
+    "description": "Clean Intra-State invoice (151219 @ 5.0%)",
+    "expected_is_compliant": true,
+    "expected_rule_ids": [],
+    "expected_verdict": "SAFE_TO_FILE",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "CLN-2026-1006",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Verified Vendor 6 Pvt Ltd",
+      "supplier_gstin": "36AAABC1005D1ZM",
+      "buyer_gstin": "36AAACX2005F1ZT",
+      "place_of_supply": "36-Telangana",
+      "line_items": [
+        {
+          "description": "Sunflower Oil Tins",
+          "hsn_code": "151219",
+          "qty": 15,
+          "unit_price": 2200.0,
+          "taxable_value": 33000.0,
+          "cgst_rate": 2.5,
+          "sgst_rate": 2.5,
+          "igst_rate": 0.0,
+          "tax_amount": 1650.0,
+          "line_total": 34650.0
+        }
+      ],
+      "subtotal": 33000.0,
+      "total_tax": 1650.0,
+      "grand_total": 34650.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-07",
+    "category": "Clean",
+    "description": "Clean Intra-State invoice (100630 @ 0.0%)",
+    "expected_is_compliant": true,
+    "expected_rule_ids": [],
+    "expected_verdict": "SAFE_TO_FILE",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "CLN-2026-1007",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Verified Vendor 7 Pvt Ltd",
+      "supplier_gstin": "19AAABC1006D1ZH",
+      "buyer_gstin": "19AAACX2006F1ZO",
+      "place_of_supply": "19-West Bengal",
+      "line_items": [
+        {
+          "description": "Unbranded Milled Rice",
+          "hsn_code": "100630",
+          "qty": 10,
+          "unit_price": 2800.0,
+          "taxable_value": 28000.0,
+          "cgst_rate": 0.0,
+          "sgst_rate": 0.0,
+          "igst_rate": 0.0,
+          "tax_amount": 0.0,
+          "line_total": 28000.0
+        }
+      ],
+      "subtotal": 28000.0,
+      "total_tax": 0.0,
+      "grand_total": 28000.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-08",
+    "category": "Clean",
+    "description": "Clean Intra-State invoice (490110 @ 0.0%)",
+    "expected_is_compliant": true,
+    "expected_rule_ids": [],
+    "expected_verdict": "SAFE_TO_FILE",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "CLN-2026-1008",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Verified Vendor 8 Pvt Ltd",
+      "supplier_gstin": "09AAABC1007D1ZH",
+      "buyer_gstin": "09AAACX2007F1ZO",
+      "place_of_supply": "09-Uttar Pradesh",
+      "line_items": [
+        {
+          "description": "Printed Tech Manuals",
+          "hsn_code": "490110",
+          "qty": 100,
+          "unit_price": 180.0,
+          "taxable_value": 18000.0,
+          "cgst_rate": 0.0,
+          "sgst_rate": 0.0,
+          "igst_rate": 0.0,
+          "tax_amount": 0.0,
+          "line_total": 18000.0
+        }
+      ],
+      "subtotal": 18000.0,
+      "total_tax": 0.0,
+      "grand_total": 18000.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-09",
+    "category": "Clean",
+    "description": "Clean Inter-State invoice (841510 @ 28.0%)",
+    "expected_is_compliant": true,
+    "expected_rule_ids": [],
+    "expected_verdict": "SAFE_TO_FILE",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "CLN-2026-1009",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Verified Vendor 9 Pvt Ltd",
+      "supplier_gstin": "27AAABC1008D1ZI",
+      "buyer_gstin": "29AAACX2008F1ZL",
+      "place_of_supply": "29-Karnataka",
+      "line_items": [
+        {
+          "description": "Split Air Conditioners",
+          "hsn_code": "841510",
+          "qty": 2,
+          "unit_price": 42000.0,
+          "taxable_value": 84000.0,
+          "cgst_rate": 0.0,
+          "sgst_rate": 0.0,
+          "igst_rate": 28.0,
+          "tax_amount": 23520.0,
+          "line_total": 107520.0
+        }
+      ],
+      "subtotal": 84000.0,
+      "total_tax": 23520.0,
+      "grand_total": 107520.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-10",
+    "category": "Clean",
+    "description": "Clean Inter-State invoice (998314 @ 18.0%)",
+    "expected_is_compliant": true,
+    "expected_rule_ids": [],
+    "expected_verdict": "SAFE_TO_FILE",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "CLN-2026-1010",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Verified Vendor 10 Pvt Ltd",
+      "supplier_gstin": "29AAABC1009D1ZD",
+      "buyer_gstin": "27AAACX2009F1ZO",
+      "place_of_supply": "27-Maharashtra",
+      "line_items": [
+        {
+          "description": "SaaS Cloud Subscription",
+          "hsn_code": "998314",
+          "qty": 1,
+          "unit_price": 35000.0,
+          "taxable_value": 35000.0,
+          "cgst_rate": 0.0,
+          "sgst_rate": 0.0,
+          "igst_rate": 18.0,
+          "tax_amount": 6300.0,
+          "line_total": 41300.0
+        }
+      ],
+      "subtotal": 35000.0,
+      "total_tax": 6300.0,
+      "grand_total": 41300.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-11",
+    "category": "Clean",
+    "description": "Clean Inter-State invoice (391910 @ 18.0%)",
+    "expected_is_compliant": true,
+    "expected_rule_ids": [],
+    "expected_verdict": "SAFE_TO_FILE",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "CLN-2026-1011",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Verified Vendor 11 Pvt Ltd",
+      "supplier_gstin": "07AAABC1010D1ZQ",
+      "buyer_gstin": "06AAACX2010F1ZZ",
+      "place_of_supply": "06-Haryana",
+      "line_items": [
+        {
+          "description": "BOPP Sealing Tape",
+          "hsn_code": "391910",
+          "qty": 120,
+          "unit_price": 85.0,
+          "taxable_value": 10200.0,
+          "cgst_rate": 0.0,
+          "sgst_rate": 0.0,
+          "igst_rate": 18.0,
+          "tax_amount": 1836.0,
+          "line_total": 12036.0
+        }
+      ],
+      "subtotal": 10200.0,
+      "total_tax": 1836.0,
+      "grand_total": 12036.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-12",
+    "category": "Clean",
+    "description": "Clean Inter-State invoice (996729 @ 18.0%)",
+    "expected_is_compliant": true,
+    "expected_rule_ids": [],
+    "expected_verdict": "SAFE_TO_FILE",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "CLN-2026-1012",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Verified Vendor 12 Pvt Ltd",
+      "supplier_gstin": "24AAABC1011D1ZT",
+      "buyer_gstin": "33AAACX2011F1Z1",
+      "place_of_supply": "33-Tamil Nadu",
+      "line_items": [
+        {
+          "description": "3PL Warehouse Handling",
+          "hsn_code": "996729",
+          "qty": 1,
+          "unit_price": 22000.0,
+          "taxable_value": 22000.0,
+          "cgst_rate": 0.0,
+          "sgst_rate": 0.0,
+          "igst_rate": 18.0,
+          "tax_amount": 3960.0,
+          "line_total": 25960.0
+        }
+      ],
+      "subtotal": 22000.0,
+      "total_tax": 3960.0,
+      "grand_total": 25960.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-13",
+    "category": "Clean",
+    "description": "Clean Inter-State invoice (040590 @ 12.0%)",
+    "expected_is_compliant": true,
+    "expected_rule_ids": [],
+    "expected_verdict": "SAFE_TO_FILE",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "CLN-2026-1013",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Verified Vendor 13 Pvt Ltd",
+      "supplier_gstin": "36AAABC1012D1ZN",
+      "buyer_gstin": "08AAACX2012F1ZT",
+      "place_of_supply": "08-Rajasthan",
+      "line_items": [
+        {
+          "description": "Clarified Butter Ghee",
+          "hsn_code": "040590",
+          "qty": 30,
+          "unit_price": 580.0,
+          "taxable_value": 17400.0,
+          "cgst_rate": 0.0,
+          "sgst_rate": 0.0,
+          "igst_rate": 12.0,
+          "tax_amount": 2088.0,
+          "line_total": 19488.0
+        }
+      ],
+      "subtotal": 17400.0,
+      "total_tax": 2088.0,
+      "grand_total": 19488.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-14",
+    "category": "Clean",
+    "description": "Clean Inter-State invoice (996511 @ 5.0%)",
+    "expected_is_compliant": true,
+    "expected_rule_ids": [],
+    "expected_verdict": "SAFE_TO_FILE",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "CLN-2026-1014",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Verified Vendor 14 Pvt Ltd",
+      "supplier_gstin": "19AAABC1013D1ZI",
+      "buyer_gstin": "27AAACX2013F1ZS",
+      "place_of_supply": "27-Maharashtra",
+      "line_items": [
+        {
+          "description": "GTA Freight Services",
+          "hsn_code": "996511",
+          "qty": 1,
+          "unit_price": 18500.0,
+          "taxable_value": 18500.0,
+          "cgst_rate": 0.0,
+          "sgst_rate": 0.0,
+          "igst_rate": 5.0,
+          "tax_amount": 925.0,
+          "line_total": 19425.0
+        }
+      ],
+      "subtotal": 18500.0,
+      "total_tax": 925.0,
+      "grand_total": 19425.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-15",
+    "category": "Clean",
+    "description": "Clean Inter-State invoice (851762 @ 18.0%)",
+    "expected_is_compliant": true,
+    "expected_rule_ids": [],
+    "expected_verdict": "SAFE_TO_FILE",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "CLN-2026-1015",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Verified Vendor 15 Pvt Ltd",
+      "supplier_gstin": "03AAABC1014D1ZU",
+      "buyer_gstin": "07AAACX2014F1ZT",
+      "place_of_supply": "07-Delhi",
+      "line_items": [
+        {
+          "description": "Network Switches",
+          "hsn_code": "851762",
+          "qty": 3,
+          "unit_price": 19500.0,
+          "taxable_value": 58500.0,
+          "cgst_rate": 0.0,
+          "sgst_rate": 0.0,
+          "igst_rate": 18.0,
+          "tax_amount": 10530.0,
+          "line_total": 69030.0
+        }
+      ],
+      "subtotal": 58500.0,
+      "total_tax": 10530.0,
+      "grand_total": 69030.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-16",
+    "category": "HSN Slab Error",
+    "description": "Corrugated cartons (481910, 12%) wrongly billed at 18%",
+    "expected_is_compliant": false,
+    "expected_rule_ids": [
+      "GST-R04"
+    ],
+    "expected_verdict": "FIX_REQUIRED",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "TRP-HSN-01",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "BoxCraft Packaging",
+      "supplier_gstin": "27AABCU9603R1ZN",
+      "buyer_gstin": "27AAACH7409R1Z1",
+      "place_of_supply": "27-Maharashtra",
+      "line_items": [
+        {
+          "description": "Corrugated Cartons",
+          "hsn_code": "481910",
+          "qty": 200,
+          "unit_price": 75.0,
+          "taxable_value": 15000.0,
+          "cgst_rate": 9.0,
+          "sgst_rate": 9.0,
+          "igst_rate": 0.0,
+          "tax_amount": 2700.0,
+          "line_total": 17700.0
+        }
+      ],
+      "subtotal": 15000.0,
+      "total_tax": 2700.0,
+      "grand_total": 17700.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-17",
+    "category": "HSN Slab Error",
+    "description": "Black tea (090230, 5%) wrongly billed at 18%",
+    "expected_is_compliant": false,
+    "expected_rule_ids": [
+      "GST-R04"
+    ],
+    "expected_verdict": "FIX_REQUIRED",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "TRP-HSN-02",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Nilgiri Tea Estates",
+      "supplier_gstin": "29AAACK8421B1ZT",
+      "buyer_gstin": "29AAACM3112K1ZM",
+      "place_of_supply": "29-Karnataka",
+      "line_items": [
+        {
+          "description": "Black Tea Bulk",
+          "hsn_code": "090230",
+          "qty": 50,
+          "unit_price": 400.0,
+          "taxable_value": 20000.0,
+          "cgst_rate": 9.0,
+          "sgst_rate": 9.0,
+          "igst_rate": 0.0,
+          "tax_amount": 3600.0,
+          "line_total": 23600.0
+        }
+      ],
+      "subtotal": 20000.0,
+      "total_tax": 3600.0,
+      "grand_total": 23600.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-18",
+    "category": "HSN Slab Error",
+    "description": "Computer monitors (852852, 18%) under-billed at 12%",
+    "expected_is_compliant": false,
+    "expected_rule_ids": [
+      "GST-R04"
+    ],
+    "expected_verdict": "FIX_REQUIRED",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "TRP-HSN-03",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "VisionDisplay India",
+      "supplier_gstin": "27AABCU9603R1ZN",
+      "buyer_gstin": "33AAACT5519P1Z1",
+      "place_of_supply": "33-Tamil Nadu",
+      "line_items": [
+        {
+          "description": "27in LED Monitor",
+          "hsn_code": "852852",
+          "qty": 3,
+          "unit_price": 14000.0,
+          "taxable_value": 42000.0,
+          "cgst_rate": 0.0,
+          "sgst_rate": 0.0,
+          "igst_rate": 12.0,
+          "tax_amount": 5040.0,
+          "line_total": 47040.0
+        }
+      ],
+      "subtotal": 42000.0,
+      "total_tax": 5040.0,
+      "grand_total": 47040.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-19",
+    "category": "HSN Slab Error",
+    "description": "Unbranded milled rice (100630, 0%) wrongly taxed at 5%",
+    "expected_is_compliant": false,
+    "expected_rule_ids": [
+      "GST-R04"
+    ],
+    "expected_verdict": "FIX_REQUIRED",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "TRP-HSN-04",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Shakti Agro Mills",
+      "supplier_gstin": "07AABCD4112G1Z7",
+      "buyer_gstin": "27AAACH7409R1Z1",
+      "place_of_supply": "27-Maharashtra",
+      "line_items": [
+        {
+          "description": "Unbranded Basmati Rice",
+          "hsn_code": "100630",
+          "qty": 20,
+          "unit_price": 1800.0,
+          "taxable_value": 36000.0,
+          "cgst_rate": 0.0,
+          "sgst_rate": 0.0,
+          "igst_rate": 5.0,
+          "tax_amount": 1800.0,
+          "line_total": 37800.0
+        }
+      ],
+      "subtotal": 36000.0,
+      "total_tax": 1800.0,
+      "grand_total": 37800.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-20",
+    "category": "HSN Slab Error",
+    "description": "Split AC units (841510, 28%) under-billed at 18%",
+    "expected_is_compliant": false,
+    "expected_rule_ids": [
+      "GST-R04"
+    ],
+    "expected_verdict": "FIX_REQUIRED",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "TRP-HSN-05",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "CoolTech Appliances",
+      "supplier_gstin": "27AABCU9603R1ZN",
+      "buyer_gstin": "27AAACH7409R1Z1",
+      "place_of_supply": "27-Maharashtra",
+      "line_items": [
+        {
+          "description": "Split Inverter AC 1.5T",
+          "hsn_code": "841510",
+          "qty": 1,
+          "unit_price": 38000.0,
+          "taxable_value": 38000.0,
+          "cgst_rate": 9.0,
+          "sgst_rate": 9.0,
+          "igst_rate": 0.0,
+          "tax_amount": 6840.0,
+          "line_total": 44840.0
+        }
+      ],
+      "subtotal": 38000.0,
+      "total_tax": 6840.0,
+      "grand_total": 44840.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-21",
+    "category": "HSN Slab Error",
+    "description": "Refined cane sugar (170199, 5%) wrongly billed at 12%",
+    "expected_is_compliant": false,
+    "expected_rule_ids": [
+      "GST-R04"
+    ],
+    "expected_verdict": "FIX_REQUIRED",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "TRP-HSN-06",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Deccan Sugar Traders",
+      "supplier_gstin": "29AAACK8421B1ZT",
+      "buyer_gstin": "29AAACM3112K1ZM",
+      "place_of_supply": "29-Karnataka",
+      "line_items": [
+        {
+          "description": "Refined Sugar 50kg",
+          "hsn_code": "170199",
+          "qty": 15,
+          "unit_price": 2100.0,
+          "taxable_value": 31500.0,
+          "cgst_rate": 6.0,
+          "sgst_rate": 6.0,
+          "igst_rate": 0.0,
+          "tax_amount": 3780.0,
+          "line_total": 35280.0
+        }
+      ],
+      "subtotal": 31500.0,
+      "total_tax": 3780.0,
+      "grand_total": 35280.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-22",
+    "category": "Inter-State Tax Error",
+    "description": "Karnataka (29) to Maharashtra (27) billed CGST+SGST instead of IGST",
+    "expected_is_compliant": false,
+    "expected_rule_ids": [
+      "GST-R03"
+    ],
+    "expected_verdict": "FIX_REQUIRED",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "TRP-RTE-01",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Deccan Cloud Gear",
+      "supplier_gstin": "29AAACK8421B1ZT",
+      "buyer_gstin": "27AAACH7409R1Z1",
+      "place_of_supply": "27-Maharashtra",
+      "line_items": [
+        {
+          "description": "Enterprise Routers",
+          "hsn_code": "851762",
+          "qty": 2,
+          "unit_price": 22000.0,
+          "taxable_value": 44000.0,
+          "cgst_rate": 9.0,
+          "sgst_rate": 9.0,
+          "igst_rate": 0.0,
+          "tax_amount": 7920.0,
+          "line_total": 51920.0
+        }
+      ],
+      "subtotal": 44000.0,
+      "total_tax": 7920.0,
+      "grand_total": 51920.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-23",
+    "category": "Inter-State Tax Error",
+    "description": "Delhi (07) to Tamil Nadu (33) billed CGST+SGST instead of IGST",
+    "expected_is_compliant": false,
+    "expected_rule_ids": [
+      "GST-R03"
+    ],
+    "expected_verdict": "FIX_REQUIRED",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "TRP-RTE-02",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "NorthStar IT Solutions",
+      "supplier_gstin": "07AABCD4112G1Z7",
+      "buyer_gstin": "33AAACT5519P1Z1",
+      "place_of_supply": "33-Tamil Nadu",
+      "line_items": [
+        {
+          "description": "SaaS Annual License",
+          "hsn_code": "998314",
+          "qty": 1,
+          "unit_price": 40000.0,
+          "taxable_value": 40000.0,
+          "cgst_rate": 9.0,
+          "sgst_rate": 9.0,
+          "igst_rate": 0.0,
+          "tax_amount": 7200.0,
+          "line_total": 47200.0
+        }
+      ],
+      "subtotal": 40000.0,
+      "total_tax": 7200.0,
+      "grand_total": 47200.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-24",
+    "category": "Inter-State Tax Error",
+    "description": "Intra-state Maharashtra (27->27) wrongly billed IGST instead of CGST+SGST",
+    "expected_is_compliant": false,
+    "expected_rule_ids": [
+      "GST-R03"
+    ],
+    "expected_verdict": "FIX_REQUIRED",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "TRP-RTE-03",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Apex Infotech MH",
+      "supplier_gstin": "27AABCU9603R1ZN",
+      "buyer_gstin": "27AAACH7409R1Z1",
+      "place_of_supply": "27-Maharashtra",
+      "line_items": [
+        {
+          "description": "Laser Printer",
+          "hsn_code": "844331",
+          "qty": 2,
+          "unit_price": 19000.0,
+          "taxable_value": 38000.0,
+          "cgst_rate": 0.0,
+          "sgst_rate": 0.0,
+          "igst_rate": 18.0,
+          "tax_amount": 6840.0,
+          "line_total": 44840.0
+        }
+      ],
+      "subtotal": 38000.0,
+      "total_tax": 6840.0,
+      "grand_total": 44840.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-25",
+    "category": "Inter-State Tax Error",
+    "description": "Intra-state Karnataka (29->29) with mismatched CGST 9% vs SGST 6% (Wait: 15% vs 18% triggers R04 too, so use 12% item with 9% CGST + 3% SGST!)",
+    "expected_is_compliant": false,
+    "expected_rule_ids": [
+      "GST-R03"
+    ],
+    "expected_verdict": "FIX_REQUIRED",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "TRP-RTE-04",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Mysore Stationery Co",
+      "supplier_gstin": "29AAACK8421B1ZT",
+      "buyer_gstin": "29AAACM3112K1ZM",
+      "place_of_supply": "29-Karnataka",
+      "line_items": [
+        {
+          "description": "Spiral Notebooks",
+          "hsn_code": "482010",
+          "qty": 100,
+          "unit_price": 100.0,
+          "taxable_value": 10000.0,
+          "cgst_rate": 9.0,
+          "sgst_rate": 3.0,
+          "igst_rate": 0.0,
+          "tax_amount": 1200.0,
+          "line_total": 11200.0
+        }
+      ],
+      "subtotal": 10000.0,
+      "total_tax": 1200.0,
+      "grand_total": 11200.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-26",
+    "category": "Inter-State Tax Error",
+    "description": "Maharashtra (27) to Karnataka (29) billed CGST+SGST instead of IGST",
+    "expected_is_compliant": false,
+    "expected_rule_ids": [
+      "GST-R03"
+    ],
+    "expected_verdict": "FIX_REQUIRED",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "TRP-RTE-05",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Sahyadri Logistics",
+      "supplier_gstin": "27AABCU9603R1ZN",
+      "buyer_gstin": "29AAACM3112K1ZM",
+      "place_of_supply": "29-Karnataka",
+      "line_items": [
+        {
+          "description": "3PL Storage Service",
+          "hsn_code": "996729",
+          "qty": 1,
+          "unit_price": 30000.0,
+          "taxable_value": 30000.0,
+          "cgst_rate": 9.0,
+          "sgst_rate": 9.0,
+          "igst_rate": 0.0,
+          "tax_amount": 5400.0,
+          "line_total": 35400.0
+        }
+      ],
+      "subtotal": 30000.0,
+      "total_tax": 5400.0,
+      "grand_total": 35400.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-27",
+    "category": "Math / Rounding Drift",
+    "description": "Hidden \u20b9120 grand_total inflation above line total sum",
+    "expected_is_compliant": false,
+    "expected_rule_ids": [
+      "GST-R07"
+    ],
+    "expected_verdict": "FIX_REQUIRED",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "TRP-MTH-01",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Kaveri FMCG",
+      "supplier_gstin": "29AAACK8421B1ZT",
+      "buyer_gstin": "29AAACM3112K1ZM",
+      "place_of_supply": "29-Karnataka",
+      "line_items": [
+        {
+          "description": "Black Tea Packs",
+          "hsn_code": "090230",
+          "qty": 50,
+          "unit_price": 300.0,
+          "taxable_value": 15000.0,
+          "cgst_rate": 2.5,
+          "sgst_rate": 2.5,
+          "igst_rate": 0.0,
+          "tax_amount": 750.0,
+          "line_total": 15750.0
+        }
+      ],
+      "subtotal": 15000.0,
+      "total_tax": 750.0,
+      "grand_total": 15870.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-28",
+    "category": "Math / Rounding Drift",
+    "description": "Line taxable_value inflated by \u20b9500 over qty * unit_price (and subtotal synced)",
+    "expected_is_compliant": false,
+    "expected_rule_ids": [
+      "GST-R06"
+    ],
+    "expected_verdict": "FIX_REQUIRED",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "TRP-MTH-02",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Metro Office Supply",
+      "supplier_gstin": "27AABCU9603R1ZN",
+      "buyer_gstin": "27AAACH7409R1Z1",
+      "place_of_supply": "27-Maharashtra",
+      "line_items": [
+        {
+          "description": "Ball Point Pens",
+          "hsn_code": "960810",
+          "qty": 100,
+          "unit_price": 40.0,
+          "taxable_value": 4500.0,
+          "cgst_rate": 9.0,
+          "sgst_rate": 9.0,
+          "igst_rate": 0.0,
+          "tax_amount": 810.0,
+          "line_total": 5310.0
+        }
+      ],
+      "subtotal": 4500.0,
+      "total_tax": 810.0,
+      "grand_total": 5310.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-29",
+    "category": "Math / Rounding Drift",
+    "description": "Line tax_amount miscalculated by \u20b9180 (billed 990 instead of 810 on 4500 @ 18%)",
+    "expected_is_compliant": false,
+    "expected_rule_ids": [
+      "GST-R06"
+    ],
+    "expected_verdict": "FIX_REQUIRED",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "TRP-MTH-03",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Precision Packaging",
+      "supplier_gstin": "27AABCU9603R1ZN",
+      "buyer_gstin": "27AAACH7409R1Z1",
+      "place_of_supply": "27-Maharashtra",
+      "line_items": [
+        {
+          "description": "BOPP Packing Tape",
+          "hsn_code": "391910",
+          "qty": 50,
+          "unit_price": 90.0,
+          "taxable_value": 4500.0,
+          "cgst_rate": 9.0,
+          "sgst_rate": 9.0,
+          "igst_rate": 0.0,
+          "tax_amount": 990.0,
+          "line_total": 5490.0
+        }
+      ],
+      "subtotal": 4500.0,
+      "total_tax": 990.0,
+      "grand_total": 5490.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-30",
+    "category": "Math / Rounding Drift",
+    "description": "Invoice subtotal does not equal sum of line taxable values (\u20b9200 discrepancy)",
+    "expected_is_compliant": false,
+    "expected_rule_ids": [
+      "GST-R07"
+    ],
+    "expected_verdict": "FIX_REQUIRED",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "TRP-MTH-04",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Rapid Freight India",
+      "supplier_gstin": "07AABCD4112G1Z7",
+      "buyer_gstin": "27AAACH7409R1Z1",
+      "place_of_supply": "27-Maharashtra",
+      "line_items": [
+        {
+          "description": "GTA Freight",
+          "hsn_code": "996511",
+          "qty": 1,
+          "unit_price": 20000.0,
+          "taxable_value": 20000.0,
+          "cgst_rate": 0.0,
+          "sgst_rate": 0.0,
+          "igst_rate": 5.0,
+          "tax_amount": 1000.0,
+          "line_total": 21000.0
+        }
+      ],
+      "subtotal": 20200.0,
+      "total_tax": 1000.0,
+      "grand_total": 21000.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-31",
+    "category": "Invalid GSTIN",
+    "description": "Supplier GSTIN has invalid mod-36 check digit",
+    "expected_is_compliant": false,
+    "expected_rule_ids": [
+      "GST-R01"
+    ],
+    "expected_verdict": "ESCALATE_TO_CA",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "TRP-GST-01",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Shady Traders",
+      "supplier_gstin": "27AABCU9603R1ZZ",
+      "buyer_gstin": "27AAACH7409R1Z1",
+      "place_of_supply": "27-Maharashtra",
+      "line_items": [
+        {
+          "description": "Laptops",
+          "hsn_code": "847130",
+          "qty": 1,
+          "unit_price": 45000.0,
+          "taxable_value": 45000.0,
+          "cgst_rate": 9.0,
+          "sgst_rate": 9.0,
+          "igst_rate": 0.0,
+          "tax_amount": 8100.0,
+          "line_total": 53100.0
+        }
+      ],
+      "subtotal": 45000.0,
+      "total_tax": 8100.0,
+      "grand_total": 53100.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-32",
+    "category": "Invalid GSTIN",
+    "description": "Supplier GSTIN contains invalid state code '99'",
+    "expected_is_compliant": false,
+    "expected_rule_ids": [
+      "GST-R01"
+    ],
+    "expected_verdict": "ESCALATE_TO_CA",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "TRP-GST-02",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Unknown Zone Corp",
+      "supplier_gstin": "99AABCU9603R1Z5",
+      "buyer_gstin": "27AAACH7409R1Z1",
+      "place_of_supply": "27-Maharashtra",
+      "line_items": [
+        {
+          "description": "UPS Unit",
+          "hsn_code": "850440",
+          "qty": 2,
+          "unit_price": 12000.0,
+          "taxable_value": 24000.0,
+          "cgst_rate": 0.0,
+          "sgst_rate": 0.0,
+          "igst_rate": 18.0,
+          "tax_amount": 4320.0,
+          "line_total": 28320.0
+        }
+      ],
+      "subtotal": 24000.0,
+      "total_tax": 4320.0,
+      "grand_total": 28320.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-33",
+    "category": "Invalid GSTIN",
+    "description": "Buyer GSTIN missing on high-value B2B invoice",
+    "expected_is_compliant": false,
+    "expected_rule_ids": [
+      "GST-R02"
+    ],
+    "expected_verdict": "ESCALATE_TO_CA",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "TRP-GST-03",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Apex Infotech",
+      "supplier_gstin": "27AABCU9603R1ZN",
+      "buyer_gstin": "",
+      "place_of_supply": "27-Maharashtra",
+      "line_items": [
+        {
+          "description": "Smartphones",
+          "hsn_code": "851713",
+          "qty": 2,
+          "unit_price": 26000.0,
+          "taxable_value": 52000.0,
+          "cgst_rate": 9.0,
+          "sgst_rate": 9.0,
+          "igst_rate": 0.0,
+          "tax_amount": 9360.0,
+          "line_total": 61360.0
+        }
+      ],
+      "subtotal": 52000.0,
+      "total_tax": 9360.0,
+      "grand_total": 61360.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-34",
+    "category": "Missing HSN",
+    "description": "Missing HSN code on high-value IT hardware line item",
+    "expected_is_compliant": false,
+    "expected_rule_ids": [
+      "GST-R05"
+    ],
+    "expected_verdict": "FIX_REQUIRED",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "TRP-HSN-M1",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "TechNova Supplies",
+      "supplier_gstin": "27AABCU9603R1ZN",
+      "buyer_gstin": "27AAACH7409R1Z1",
+      "place_of_supply": "27-Maharashtra",
+      "line_items": [
+        {
+          "description": "Rackmount Server Node",
+          "hsn_code": "",
+          "qty": 1,
+          "unit_price": 65000.0,
+          "taxable_value": 65000.0,
+          "cgst_rate": 9.0,
+          "sgst_rate": 9.0,
+          "igst_rate": 0.0,
+          "tax_amount": 11700.0,
+          "line_total": 76700.0
+        }
+      ],
+      "subtotal": 65000.0,
+      "total_tax": 11700.0,
+      "grand_total": 76700.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-35",
+    "category": "Missing HSN",
+    "description": "Unrecognized 4-digit invalid HSN code '9999'",
+    "expected_is_compliant": false,
+    "expected_rule_ids": [
+      "GST-R05"
+    ],
+    "expected_verdict": "FIX_REQUIRED",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "TRP-HSN-M2",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "OfficeMart India",
+      "supplier_gstin": "29AAACK8421B1ZT",
+      "buyer_gstin": "29AAACM3112K1ZM",
+      "place_of_supply": "29-Karnataka",
+      "line_items": [
+        {
+          "description": "Miscellaneous Hardware",
+          "hsn_code": "9999",
+          "qty": 5,
+          "unit_price": 3000.0,
+          "taxable_value": 15000.0,
+          "cgst_rate": 9.0,
+          "sgst_rate": 9.0,
+          "igst_rate": 0.0,
+          "tax_amount": 2700.0,
+          "line_total": 17700.0
+        }
+      ],
+      "subtotal": 15000.0,
+      "total_tax": 2700.0,
+      "grand_total": 17700.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-36",
+    "category": "Duplicate Invoice",
+    "description": "Duplicate invoice number from same supplier GSTIN already in audit_logs",
+    "expected_is_compliant": false,
+    "expected_rule_ids": [
+      "GST-R10"
+    ],
+    "expected_verdict": "ESCALATE_TO_CA",
+    "seed_prior_audit": true,
+    "invoice": {
+      "invoice_number": "DUP-MH-2026-881",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Apex Infotech Systems",
+      "supplier_gstin": "27AABCU9603R1ZN",
+      "buyer_gstin": "27AAACH7409R1Z1",
+      "place_of_supply": "27-Maharashtra",
+      "line_items": [
+        {
+          "description": "Laptops",
+          "hsn_code": "847130",
+          "qty": 1,
+          "unit_price": 48000.0,
+          "taxable_value": 48000.0,
+          "cgst_rate": 9.0,
+          "sgst_rate": 9.0,
+          "igst_rate": 0.0,
+          "tax_amount": 8640.0,
+          "line_total": 56640.0
+        }
+      ],
+      "subtotal": 48000.0,
+      "total_tax": 8640.0,
+      "grand_total": 56640.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-37",
+    "category": "Duplicate Invoice",
+    "description": "Re-submitted Karnataka supplier invoice number (double ITC risk)",
+    "expected_is_compliant": false,
+    "expected_rule_ids": [
+      "GST-R10"
+    ],
+    "expected_verdict": "ESCALATE_TO_CA",
+    "seed_prior_audit": true,
+    "invoice": {
+      "invoice_number": "DUP-KA-2026-992",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Deccan Cloud Gear",
+      "supplier_gstin": "29AAACK8421B1ZT",
+      "buyer_gstin": "27AAACH7409R1Z1",
+      "place_of_supply": "27-Maharashtra",
+      "line_items": [
+        {
+          "description": "Network Switches",
+          "hsn_code": "851762",
+          "qty": 2,
+          "unit_price": 16000.0,
+          "taxable_value": 32000.0,
+          "cgst_rate": 0.0,
+          "sgst_rate": 0.0,
+          "igst_rate": 18.0,
+          "tax_amount": 5760.0,
+          "line_total": 37760.0
+        }
+      ],
+      "subtotal": 32000.0,
+      "total_tax": 5760.0,
+      "grand_total": 37760.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-38",
+    "category": "Multi-Error Trap",
+    "description": "Inter-state CGST/SGST routing error + wrong HSN slab (481910 @ 18%)",
+    "expected_is_compliant": false,
+    "expected_rule_ids": [
+      "GST-R03",
+      "GST-R04"
+    ],
+    "expected_verdict": "ESCALATE_TO_CA",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "TRP-MLT-01",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Deccan Packaging LLP",
+      "supplier_gstin": "29AAACK8421B1ZT",
+      "buyer_gstin": "27AAACH7409R1Z1",
+      "place_of_supply": "27-Maharashtra",
+      "line_items": [
+        {
+          "description": "Corrugated Cartons",
+          "hsn_code": "481910",
+          "qty": 300,
+          "unit_price": 60.0,
+          "taxable_value": 18000.0,
+          "cgst_rate": 9.0,
+          "sgst_rate": 9.0,
+          "igst_rate": 0.0,
+          "tax_amount": 3240.0,
+          "line_total": 21240.0
+        }
+      ],
+      "subtotal": 18000.0,
+      "total_tax": 3240.0,
+      "grand_total": 21240.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-39",
+    "category": "Multi-Error Trap",
+    "description": "Corrupted supplier GSTIN + \u20b9120 grand total math drift",
+    "expected_is_compliant": false,
+    "expected_rule_ids": [
+      "GST-R01",
+      "GST-R07"
+    ],
+    "expected_verdict": "ESCALATE_TO_CA",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "TRP-MLT-02",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Rogue Vendors Ltd",
+      "supplier_gstin": "27AABCU9603R1Z0",
+      "buyer_gstin": "27AAACH7409R1Z1",
+      "place_of_supply": "27-Maharashtra",
+      "line_items": [
+        {
+          "description": "Shampoo Cases",
+          "hsn_code": "330510",
+          "qty": 20,
+          "unit_price": 1000.0,
+          "taxable_value": 20000.0,
+          "cgst_rate": 9.0,
+          "sgst_rate": 9.0,
+          "igst_rate": 0.0,
+          "tax_amount": 3600.0,
+          "line_total": 23600.0
+        }
+      ],
+      "subtotal": 20000.0,
+      "total_tax": 3600.0,
+      "grand_total": 23720.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  },
+  {
+    "case_id": "EVAL-40",
+    "category": "Multi-Error Trap",
+    "description": "Sec 17(5) Blocked Catering ITC (996331) + wrong HSN slab on Sugar (170199 @ 18%)",
+    "expected_is_compliant": false,
+    "expected_rule_ids": [
+      "GST-R04",
+      "GST-R11"
+    ],
+    "expected_verdict": "ESCALATE_TO_CA",
+    "seed_prior_audit": false,
+    "invoice": {
+      "invoice_number": "TRP-MLT-03",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Capital Hospitality Corp",
+      "supplier_gstin": "27AABCU9603R1ZN",
+      "buyer_gstin": "27AAACH7409R1Z1",
+      "place_of_supply": "27-Maharashtra",
+      "line_items": [
+        {
+          "description": "Refined Sugar",
+          "hsn_code": "170199",
+          "qty": 10,
+          "unit_price": 2000.0,
+          "taxable_value": 20000.0,
+          "cgst_rate": 9.0,
+          "sgst_rate": 9.0,
+          "igst_rate": 0.0,
+          "tax_amount": 3600.0,
+          "line_total": 23600.0
+        },
+        {
+          "description": "Staff Catering",
+          "hsn_code": "996331",
+          "qty": 1,
+          "unit_price": 15000.0,
+          "taxable_value": 15000.0,
+          "cgst_rate": 2.5,
+          "sgst_rate": 2.5,
+          "igst_rate": 0.0,
+          "tax_amount": 750.0,
+          "line_total": 15750.0
+        }
+      ],
+      "subtotal": 35000.0,
+      "total_tax": 4350.0,
+      "grand_total": 39350.0,
+      "extraction_confidence": 1.0,
+      "is_reverse_charge": false
+    }
+  }
+]
