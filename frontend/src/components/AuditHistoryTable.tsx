@@ -41,7 +41,7 @@ export function AuditHistoryTable({ audits, onInspect }: AuditHistoryTableProps)
             Persisted audit runs. Select Inspect to view line items and statutory citations.
           </caption>
           <thead>
-            <tr className="border-b border-zinc-200 bg-[#FAFAFA]">
+            <tr className="border-b border-zinc-200 bg-[#F7F6FD]">
               <th scope="col" className={TH}>
                 Time
               </th>
@@ -78,7 +78,7 @@ export function AuditHistoryTable({ audits, onInspect }: AuditHistoryTableProps)
                   {formatTimestamp(item.created_at)}
                 </td>
                 <td
-                  className={`${TD} font-mono-tabular text-[12px] font-medium text-[#09090B] whitespace-nowrap`}
+                  className={`${TD} font-mono-tabular text-[12px] font-medium text-[#1E1B3A] whitespace-nowrap`}
                   title={item.audit_id}
                 >
                   {item.audit_id.slice(0, 12)}
@@ -86,7 +86,7 @@ export function AuditHistoryTable({ audits, onInspect }: AuditHistoryTableProps)
                 <td className={`${TD} font-mono-tabular text-zinc-700 whitespace-nowrap`}>
                   {item.invoice_number || '—'}
                 </td>
-                <td className={`${TD} text-[#09090B] min-w-[200px] max-w-[260px]`}>
+                <td className={`${TD} text-[#1E1B3A] min-w-[200px] max-w-[260px]`}>
                   <div className="truncate" title={item.supplier_name}>
                     {item.supplier_name || '—'}
                   </div>
@@ -96,7 +96,7 @@ export function AuditHistoryTable({ audits, onInspect }: AuditHistoryTableProps)
                     </div>
                   )}
                 </td>
-                <td className={`${TD} text-right font-mono-tabular text-[#09090B] whitespace-nowrap`}>
+                <td className={`${TD} text-right font-mono-tabular text-[#1E1B3A] whitespace-nowrap`}>
                   {formatInr(item.grand_total)}
                 </td>
                 <td className={`${TD} text-right font-mono-tabular whitespace-nowrap ${

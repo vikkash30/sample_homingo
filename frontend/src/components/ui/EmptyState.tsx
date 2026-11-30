@@ -15,7 +15,7 @@ export function EmptyState({ icon, title, description, action, className = '' }:
       className={`flex flex-col items-center justify-center text-center px-6 py-10 ${className}`}
     >
       {icon && <div className="text-zinc-400 mb-3">{icon}</div>}
-      <h3 className="text-sm font-semibold text-[#09090B]">{title}</h3>
+      <h3 className="text-sm font-semibold text-[#1E1B3A]">{title}</h3>
       {description && (
         <p className="text-[13px] text-zinc-500 mt-1.5 max-w-sm leading-relaxed">{description}</p>
       )}

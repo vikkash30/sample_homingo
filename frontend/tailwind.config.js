@@ -8,9 +8,39 @@ export default {
         mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
+        zinc: {
+          50: '#1E1B3A',
+          100: '#2A2750',
+          200: '#3B3868',
+          300: '#55527F',
+          400: '#6B6894',
+          500: '#8582AB',
+          600: '#A9A6CA',
+          700: '#D3D1E8',
+          800: '#E6E4F3',
+          900: '#F3F2FB',
+          950: '#FAFAFF',
+        },
+        emerald: {
+          400: '#059669',
+          300: '#10B981',
+        },
+        rose: {
+          400: '#E11D48',
+          300: '#F43F5E',
+        },
+        amber: {
+          400: '#B45309',
+          300: '#D97706',
+        },
+        sky: {
+          400: '#4F46E5',
+          300: '#6366F1',
+          500: '#6366F1',
+        },
         ink: {
-          DEFAULT: '#09090B',
-          strong: '#18181B',
+          DEFAULT: '#1E1B3A',
+          strong: '#2A2750',
           muted: '#71717A',
           subtle: '#52525B',
         },

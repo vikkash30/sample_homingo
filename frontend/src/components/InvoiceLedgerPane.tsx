@@ -1,13 +1,15 @@
-import { FileText, FileX2, ReceiptText } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { FileText } from 'lucide-react';
 import type { ExtractedInvoice, RuleViolation } from '../types/audit';
-import { Badge } from './ui/Badge';
-import { EmptyState } from './ui/EmptyState';
 
 interface InvoiceLedgerPaneProps {
   invoice: ExtractedInvoice | null;
   violations: RuleViolation[];
   sourceFilename: string;
   loading: boolean;
+  highlightedField: string | null;
+  selectedViolationKey: string | null;
+  onSelectViolation: (violationKey: string, fieldPath: string) => void;
 }
 
 const formatInr = (val: number) =>
@@ -16,30 +18,12 @@ const formatInr = (val: number) =>
     maximumFractionDigits: 2,
   })}`;
 
-const TH = 'py-2 px-3 text-[11px] font-medium uppercase tracking-wider text-zinc-500 whitespace-nowrap';
+export const makeViolationKey = (v: RuleViolation) => `${v.rule_id}::${v.field_path}`;
 
-function InvoiceSkeleton() {
-  return (
-    <section className="bg-white border border-zinc-200 rounded-xl shadow-card overflow-hidden" aria-busy="true" aria-label="Loading invoice">
-      <div className="px-4 py-3 border-b border-zinc-200 bg-[#FAFAFA] flex justify-between">
-        <div className="h-4 w-44 bg-zinc-200 rounded animate-pulse" />
-        <div className="h-4 w-20 bg-zinc-200 rounded animate-pulse" />
-      </div>
-      <div className="p-4 border-b border-zinc-200 grid grid-cols-2 lg:grid-cols-3 gap-4">
-        {Array.from({ length: 6 }).map((_, idx) => (
-          <div key={idx} className="space-y-1.5">
-            <div className="h-3 w-20 bg-zinc-200 rounded animate-pulse" />
-            <div className="h-4 w-32 bg-zinc-100 rounded animate-pulse" />
-          </div>
-        ))}
-      </div>
-      <div className="p-4 space-y-3">
-        {Array.from({ length: 3 }).map((_, idx) => (
-          <div key={idx} className="h-10 w-full bg-zinc-100 rounded-md animate-pulse" />
-        ))}
-      </div>
-    </section>
-  );
+function getLineIndex(fieldPath: string | null): number | null {
+  if (!fieldPath) return null;
+  const m = fieldPath.match(/^line_items\[(\d+)\]/);
+  return m ? Number(m[1]) : null;
 }
 
 export function InvoiceLedgerPane({
@@ -47,19 +31,62 @@ export function InvoiceLedgerPane({
   violations,
   sourceFilename,
   loading,
+  highlightedField,
+  selectedViolationKey,
+  onSelectViolation,
 }: InvoiceLedgerPaneProps) {
+  const rowRefs = useRef<Record<number, HTMLTableRowElement | null>>({});
+  const headerRef = useRef<HTMLDivElement | null>(null);
+
+  const highlightedLineIdx = getLineIndex(highlightedField);
+
+  useEffect(() => {
+    if (highlightedLineIdx !== null) {
+      rowRefs.current[highlightedLineIdx]?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+    } else if (highlightedField) {
+      headerRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+      });
+    }
+  }, [highlightedField, highlightedLineIdx]);
+
   if (loading) {
-    return <InvoiceSkeleton />;
+    return (
+      <section className="bg-zinc-900/90 border border-zinc-800 rounded-lg overflow-hidden animate-pulse">
+        <div className="px-4 py-3 border-b border-zinc-800 bg-zinc-950/60 flex justify-between">
+          <div className="h-4 w-44 bg-zinc-800 rounded" />
+          <div className="h-4 w-20 bg-zinc-800 rounded" />
+        </div>
+        <div className="p-4 border-b border-zinc-800 grid grid-cols-2 lg:grid-cols-3 gap-4">
+          {Array.from({ length: 6 }).map((_, idx) => (
+            <div key={idx} className="space-y-1.5">
+              <div className="h-3 w-20 bg-zinc-800 rounded" />
+              <div className="h-4 w-32 bg-zinc-800/70 rounded" />
+            </div>
+          ))}
+        </div>
+        <div className="p-4 space-y-3">
+          {Array.from({ length: 3 }).map((_, idx) => (
+            <div key={idx} className="h-10 w-full bg-zinc-800/60 rounded" />
+          ))}
+        </div>
+      </section>
+    );
   }
 
   if (!invoice) {
     return (
-      <section className="bg-white border border-zinc-200 rounded-xl shadow-card overflow-hidden">
-        <EmptyState
-          icon={<ReceiptText className="w-9 h-9" strokeWidth={1.5} />}
-          title="No Invoice Loaded"
-          description="Select a sample scenario in the top bar, upload a supplier PDF, image, or JSON invoice, or drag a file anywhere onto the toolbar to inspect extracted line items and GST compliance checks."
-        />
+      <section className="bg-zinc-900/90 border border-zinc-800 rounded-lg p-6 flex flex-col items-center justify-center min-h-[420px] text-center">
+        <FileText className="w-8 h-8 text-zinc-500 mb-3" strokeWidth={1.5} />
+        <h2 className="text-sm font-semibold text-zinc-100">No Invoice Loaded</h2>
+        <p className="text-[13px] text-zinc-400 mt-1 max-w-sm">
+          Select a sample scenario or upload a supplier PDF, image, or JSON invoice to inspect
+          extracted line items and GST compliance checks.
+        </p>
       </section>
     );
   }
@@ -67,181 +94,223 @@ export function InvoiceLedgerPane({
   const headerViolations = violations.filter((v) => !v.field_path.startsWith('line_items['));
 
   return (
-    <section className="bg-white border border-zinc-200 rounded-xl shadow-card overflow-hidden">
+    <section className="bg-zinc-900/90 border border-zinc-800 hover:border-zinc-700 transition-colors rounded-lg overflow-hidden">
       {/* Top Header Strip */}
-      <div className="px-4 py-3 border-b border-zinc-200 flex items-center justify-between gap-2 bg-[#FAFAFA]">
+      <div className="px-4 py-3 border-b border-zinc-800 flex items-center justify-between gap-2 bg-zinc-950/70">
         <div className="flex items-center gap-2 min-w-0">
-          <FileText className="w-4 h-4 text-zinc-600 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 whitespace-nowrap">
+          <FileText className="w-4 h-4 text-zinc-400 shrink-0" strokeWidth={1.75} />
+          <span className="text-[11px] font-medium uppercase tracking-wider text-zinc-400 whitespace-nowrap">
             Extracted Invoice Ledger
           </span>
           {sourceFilename && (
-            <span
-              className="font-mono-tabular text-[11px] px-1.5 py-0.5 rounded-md border border-zinc-200 bg-white text-zinc-600 truncate max-w-[200px]"
-              title={sourceFilename}
-            >
+            <span className="font-mono-tabular text-[11px] px-1.5 py-0.5 rounded border border-zinc-800 bg-zinc-900 text-zinc-300 truncate">
               {sourceFilename}
             </span>
           )}
-          {invoice.is_reverse_charge && (
-            <Badge tone="info" mono>
-              Reverse Charge
-            </Badge>
-          )}
         </div>
-        <div className="num text-[11px] text-zinc-600 whitespace-nowrap shrink-0" title="Extraction confidence">
-          OCR{' '}
-          <span className="font-semibold text-[#09090B]">
+        <div className="font-mono-tabular text-[11px] text-zinc-400 whitespace-nowrap shrink-0">
+          OCR Conf:{' '}
+          <span className="font-semibold text-zinc-100">
             {(invoice.extraction_confidence * 100).toFixed(0)}%
           </span>
         </div>
       </div>
 
       {/* Metadata Grid */}
-      <div className="p-4 border-b border-zinc-200 grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-3">
-        <div className="min-w-0 col-span-2 lg:col-span-1">
-          <div className="label-caps">Supplier</div>
-          <div className="text-[13px] font-semibold text-[#09090B] mt-0.5 truncate" title={invoice.supplier_name}>
+      <div
+        ref={headerRef}
+        className="p-4 border-b border-zinc-800 grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-3"
+      >
+        <div className="min-w-0">
+          <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+            Supplier
+          </div>
+          <div className="text-[13px] font-semibold text-zinc-100 mt-0.5 truncate">
             {invoice.supplier_name || '—'}
           </div>
         </div>
-        <div className="min-w-0">
-          <div className="label-caps">Supplier GSTIN</div>
+        <div>
+          <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+            Supplier GSTIN
+          </div>
           <div
-            className={`font-mono-tabular text-[13px] mt-0.5 whitespace-nowrap truncate ${
+            className={`font-mono-tabular text-[13px] mt-0.5 whitespace-nowrap rounded px-1 -mx-1 transition-colors ${
+              highlightedField === 'supplier_gstin' ? 'ring-1 ring-sky-400 bg-sky-500/10' : ''
+            } ${
               violations.some((v) => v.rule_id === 'GST-R01')
-                ? 'text-[#991B1B] font-semibold'
-                : 'text-[#09090B]'
+                ? 'text-rose-400 font-semibold'
+                : 'text-zinc-100'
             }`}
-            title={invoice.supplier_gstin}
           >
             {invoice.supplier_gstin || 'MISSING'}
           </div>
         </div>
-        <div className="min-w-0">
-          <div className="label-caps">Buyer GSTIN</div>
+        <div>
+          <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+            Buyer GSTIN
+          </div>
           <div
-            className={`font-mono-tabular text-[13px] mt-0.5 whitespace-nowrap truncate ${
+            className={`font-mono-tabular text-[13px] mt-0.5 whitespace-nowrap rounded px-1 -mx-1 transition-colors ${
+              highlightedField === 'buyer_gstin' ? 'ring-1 ring-sky-400 bg-sky-500/10' : ''
+            } ${
               violations.some((v) => v.rule_id === 'GST-R02')
-                ? 'text-[#991B1B] font-semibold'
-                : 'text-[#09090B]'
+                ? 'text-rose-400 font-semibold'
+                : 'text-zinc-100'
             }`}
-            title={invoice.buyer_gstin}
           >
             {invoice.buyer_gstin || 'MISSING'}
           </div>
         </div>
-        <div className="min-w-0">
-          <div className="label-caps">Invoice No</div>
-          <div className="font-mono-tabular text-[13px] text-[#09090B] mt-0.5 whitespace-nowrap truncate" title={invoice.invoice_number}>
+        <div>
+          <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+            Invoice No
+          </div>
+          <div
+            className={`font-mono-tabular text-[13px] text-zinc-100 mt-0.5 whitespace-nowrap rounded px-1 -mx-1 ${
+              highlightedField === 'invoice_number' ? 'ring-1 ring-sky-400 bg-sky-500/10' : ''
+            }`}
+          >
             {invoice.invoice_number || '—'}
           </div>
         </div>
-        <div className="min-w-0">
-          <div className="label-caps">Invoice Date</div>
-          <div className="font-mono-tabular text-[13px] text-[#09090B] mt-0.5 whitespace-nowrap">
+        <div>
+          <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+            Invoice Date
+          </div>
+          <div
+            className={`font-mono-tabular text-[13px] text-zinc-100 mt-0.5 whitespace-nowrap rounded px-1 -mx-1 ${
+              highlightedField === 'invoice_date' ? 'ring-1 ring-sky-400 bg-sky-500/10' : ''
+            }`}
+          >
             {invoice.invoice_date || '—'}
           </div>
         </div>
-        <div className="min-w-0">
-          <div className="label-caps">Place of Supply</div>
-          <div className="font-mono-tabular text-[13px] text-[#09090B] mt-0.5 whitespace-nowrap truncate" title={invoice.place_of_supply}>
+        <div>
+          <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+            Place of Supply
+          </div>
+          <div className="font-mono-tabular text-[13px] text-zinc-100 mt-0.5 whitespace-nowrap">
             {invoice.place_of_supply || '—'}
           </div>
         </div>
       </div>
 
-      {/* Header-level Inline Diff Pills */}
+      {/* Header-level Clickable Diff Pills */}
       {headerViolations.length > 0 && (
-        <div className="px-4 py-2.5 border-b border-zinc-200 bg-[#FAFAFA] flex flex-wrap gap-2">
-          {headerViolations.map((v, i) => (
-            <div
-              key={`${v.rule_id}-${i}`}
-              className={`inline-flex flex-wrap items-center gap-1.5 px-2.5 py-1 rounded-md border text-[12px] ${
-                v.severity === 'CRITICAL'
-                  ? 'bg-[#FEF2F2] text-[#991B1B] border-[#FECACA]'
-                  : 'bg-[#FFFBEB] text-[#92400E] border-[#FDE68A]'
-              }`}
-            >
-              <span className="font-mono-tabular font-semibold whitespace-nowrap">[{v.rule_id}]</span>
-              <span>
-                Expected: <span className="font-mono-tabular">{v.expected_value}</span>
-              </span>
-              <span className="opacity-40">|</span>
-              <span>
-                Billed: <span className="font-mono-tabular">{v.actual_value}</span>
-              </span>
-            </div>
-          ))}
+        <div className="px-4 py-2.5 border-b border-zinc-800 bg-zinc-950/60 flex flex-wrap gap-2">
+          {headerViolations.map((v, i) => {
+            const vKey = makeViolationKey(v);
+            const isSelected = selectedViolationKey === vKey;
+            return (
+              <button
+                key={`${vKey}-${i}`}
+                type="button"
+                onClick={() => onSelectViolation(vKey, v.field_path)}
+                className={`inline-flex flex-wrap items-center gap-1.5 px-2.5 py-1 rounded border text-[12px] text-left transition-all duration-150 ${
+                  v.severity === 'CRITICAL'
+                    ? 'bg-rose-500/10 text-rose-400 border-rose-500/30 hover:border-rose-400/60'
+                    : 'bg-amber-500/10 text-amber-400 border-amber-500/30 hover:border-amber-400/60'
+                } ${isSelected ? 'ring-1 ring-sky-400' : ''}`}
+              >
+                <span className="font-mono-tabular font-semibold whitespace-nowrap">
+                  [{v.rule_id}]
+                </span>
+                <span>
+                  Expected: <span className="font-mono-tabular">{v.expected_value}</span>
+                </span>
+                <span className="opacity-50">|</span>
+                <span>
+                  Billed: <span className="font-mono-tabular">{v.actual_value}</span>
+                </span>
+              </button>
+            );
+          })}
         </div>
       )}
 
       {/* Line-Item Ledger Table */}
-      <div className="overflow-x-auto scroll-thin">
+      <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
-          <caption className="sr-only">Invoice line items with tax split and violations</caption>
-          <thead className="sticky top-0 z-10">
-            <tr className="border-b border-zinc-200 bg-[#FAFAFA]">
-              <th scope="col" className={`${TH} min-w-[200px]`}>
+          <thead>
+            <tr className="border-b border-zinc-800 bg-zinc-950/70">
+              <th className="py-2 px-3 min-w-[200px] text-[11px] font-medium uppercase tracking-wider text-zinc-400">
                 Item Description
               </th>
-              <th scope="col" className={TH}>
+              <th className="py-2 px-2.5 whitespace-nowrap text-[11px] font-medium uppercase tracking-wider text-zinc-400">
                 HSN
               </th>
-              <th scope="col" className={`${TH} text-right`}>
+              <th className="py-2 px-2.5 text-right whitespace-nowrap text-[11px] font-medium uppercase tracking-wider text-zinc-400">
                 Qty
               </th>
-              <th scope="col" className={`${TH} text-right`}>
+              <th className="py-2 px-2.5 text-right whitespace-nowrap text-[11px] font-medium uppercase tracking-wider text-zinc-400">
                 Taxable
               </th>
-              <th scope="col" className={`${TH} text-right`}>
+              <th className="py-2 px-2.5 text-right whitespace-nowrap text-[11px] font-medium uppercase tracking-wider text-zinc-400">
                 Tax Split
               </th>
-              <th scope="col" className={`${TH} text-right`}>
+              <th className="py-2 px-2.5 text-right whitespace-nowrap text-[11px] font-medium uppercase tracking-wider text-zinc-400">
                 Tax
               </th>
-              <th scope="col" className={`${TH} text-right`}>
+              <th className="py-2 px-3 text-right whitespace-nowrap text-[11px] font-medium uppercase tracking-wider text-zinc-400">
                 Line Total
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-100 text-[13px]">
-            {invoice.line_items.length === 0 ? (
-              <tr>
-                <td colSpan={7} className="py-8 text-center text-[13px] text-zinc-500">
-                  <span className="inline-flex items-center gap-2">
-                    <FileX2 className="w-4 h-4" aria-hidden="true" />
-                    No line items extracted.
-                  </span>
-                </td>
-              </tr>
-            ) : (
-              invoice.line_items.map((item, idx) => {
-                const rowViolations = violations.filter((v) =>
-                  v.field_path.startsWith(`line_items[${idx}]`),
-                );
-                const hasCritical = rowViolations.some((v) => v.severity === 'CRITICAL');
-                const hasWarning = rowViolations.some((v) => v.severity === 'WARNING');
-                const accentClass = hasCritical
-                  ? 'border-l-[3px] border-l-[#991B1B] bg-[#FEF2F2]/40'
-                  : hasWarning
-                    ? 'border-l-[3px] border-l-[#92400E] bg-[#FFFBEB]/50'
-                    : 'border-l-[3px] border-l-transparent';
+          <tbody className="divide-y divide-zinc-800 text-[13px]">
+            {invoice.line_items.map((item, idx) => {
+              const rowViolations = violations.filter((v) =>
+                v.field_path.startsWith(`line_items[${idx}]`),
+              );
+              const hasCritical = rowViolations.some((v) => v.severity === 'CRITICAL');
+              const hasWarning = rowViolations.some((v) => v.severity === 'WARNING');
+              const isRowHighlighted =
+                highlightedLineIdx === idx ||
+                rowViolations.some((rv) => makeViolationKey(rv) === selectedViolationKey);
 
-                return (
-                  <tr key={idx} className={`${accentClass} transition-colors duration-150 hover:bg-zinc-50`}>
-                    <td className="py-2.5 px-3 align-top min-w-[200px]">
-                      <div className="font-medium text-[#09090B]">{item.description}</div>
-                      {rowViolations.length > 0 && (
-                        <div className="mt-1.5 flex flex-wrap gap-1.5">
-                          {rowViolations.map((rv, rIdx) => (
-                            <span
-                              key={`${rv.rule_id}-${rIdx}`}
-                              className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border text-[11px] ${
+              const accentClass = hasCritical
+                ? 'border-l-[3px] border-l-rose-500 bg-rose-500/5'
+                : hasWarning
+                  ? 'border-l-[3px] border-l-amber-500 bg-amber-500/5'
+                  : 'border-l-[3px] border-l-transparent';
+
+              return (
+                <tr
+                  key={idx}
+                  ref={(el) => {
+                    rowRefs.current[idx] = el;
+                  }}
+                  onClick={() => {
+                    if (rowViolations.length > 0) {
+                      const first = rowViolations[0];
+                      onSelectViolation(makeViolationKey(first), first.field_path);
+                    }
+                  }}
+                  className={`${accentClass} ${
+                    rowViolations.length > 0 ? 'cursor-pointer hover:bg-zinc-800/50' : ''
+                  } ${
+                    isRowHighlighted ? 'ring-1 ring-inset ring-sky-400/70 bg-sky-500/10' : ''
+                  } transition-all duration-150`}
+                >
+                  <td className="py-2.5 px-3 align-top min-w-[200px]">
+                    <div className="font-medium text-zinc-100">{item.description}</div>
+                    {rowViolations.length > 0 && (
+                      <div className="mt-1.5 flex flex-wrap gap-1.5">
+                        {rowViolations.map((rv, rIdx) => {
+                          const rvKey = makeViolationKey(rv);
+                          const isRvSelected = selectedViolationKey === rvKey;
+                          return (
+                            <button
+                              key={`${rvKey}-${rIdx}`}
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onSelectViolation(rvKey, rv.field_path);
+                              }}
+                              className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded border text-[11px] text-left transition-all ${
                                 rv.severity === 'CRITICAL'
-                                  ? 'bg-[#FEF2F2] text-[#991B1B] border-[#FECACA]'
-                                  : 'bg-[#FFFBEB] text-[#92400E] border-[#FDE68A]'
-                              }`}
+                                  ? 'bg-rose-500/10 text-rose-400 border-rose-500/30 hover:border-rose-400/60'
+                                  : 'bg-amber-500/10 text-amber-400 border-amber-500/30 hover:border-amber-400/60'
+                              } ${isRvSelected ? 'ring-1 ring-sky-400' : ''}`}
                             >
                               <span className="font-mono-tabular font-semibold whitespace-nowrap">
                                 {rv.rule_id}
@@ -249,56 +318,74 @@ export function InvoiceLedgerPane({
                               <span>
                                 Expected: {rv.expected_value} vs Billed: {rv.actual_value}
                               </span>
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </td>
-                    <td className="py-2.5 px-3 align-top font-mono-tabular text-zinc-700 whitespace-nowrap">
-                      {item.hsn_code || '—'}
-                    </td>
-                    <td className="py-2.5 px-3 align-top text-right font-mono-tabular text-zinc-700 whitespace-nowrap">
-                      {item.qty}
-                    </td>
-                    <td className="py-2.5 px-3 align-top text-right font-mono-tabular text-[#09090B] whitespace-nowrap">
-                      {formatInr(item.taxable_value)}
-                    </td>
-                    <td className="py-2.5 px-3 align-top text-right font-mono-tabular text-zinc-700 text-[12px] whitespace-nowrap">
-                      {item.igst_rate > 0
-                        ? `IGST ${item.igst_rate}%`
-                        : `${item.cgst_rate}% + ${item.sgst_rate}%`}
-                    </td>
-                    <td className="py-2.5 px-3 align-top text-right font-mono-tabular text-[#09090B] whitespace-nowrap">
-                      {formatInr(item.tax_amount)}
-                    </td>
-                    <td className="py-2.5 px-3 align-top text-right font-mono-tabular font-medium text-[#09090B] whitespace-nowrap">
-                      {formatInr(item.line_total)}
-                    </td>
-                  </tr>
-                );
-              })
-            )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </td>
+                  <td className="py-2.5 px-2.5 align-top font-mono-tabular text-zinc-300 whitespace-nowrap">
+                    {item.hsn_code || '—'}
+                  </td>
+                  <td className="py-2.5 px-2.5 align-top text-right font-mono-tabular text-zinc-300 whitespace-nowrap">
+                    {item.qty}
+                  </td>
+                  <td className="py-2.5 px-2.5 align-top text-right font-mono-tabular text-zinc-100 whitespace-nowrap">
+                    {formatInr(item.taxable_value)}
+                  </td>
+                  <td className="py-2.5 px-2.5 align-top text-right font-mono-tabular text-zinc-300 text-[12px] whitespace-nowrap">
+                    {item.igst_rate > 0
+                      ? `IGST ${item.igst_rate}%`
+                      : `${item.cgst_rate}% + ${item.sgst_rate}%`}
+                  </td>
+                  <td className="py-2.5 px-2.5 align-top text-right font-mono-tabular text-zinc-100 whitespace-nowrap">
+                    {formatInr(item.tax_amount)}
+                  </td>
+                  <td className="py-2.5 px-3 align-top text-right font-mono-tabular font-medium text-zinc-100 whitespace-nowrap">
+                    {formatInr(item.line_total)}
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
 
       {/* Invoice Totals Footer */}
-      <div className="p-4 border-t border-zinc-200 bg-[#FAFAFA] flex flex-col sm:flex-row sm:items-center sm:justify-end gap-4 sm:gap-8">
+      <div className="p-4 border-t border-zinc-800 bg-zinc-950/70 flex flex-col sm:flex-row sm:items-center sm:justify-end gap-4 sm:gap-8">
         <div className="flex items-center justify-between sm:block">
-          <div className="label-caps">Subtotal</div>
-          <div className="num text-[14px] font-medium text-[#09090B] mt-0.5 whitespace-nowrap">
+          <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+            Subtotal
+          </div>
+          <div
+            className={`font-mono-tabular text-[14px] font-medium text-zinc-100 mt-0.5 whitespace-nowrap rounded px-1 -mx-1 ${
+              highlightedField === 'subtotal' ? 'ring-1 ring-sky-400 bg-sky-500/10' : ''
+            }`}
+          >
             {formatInr(invoice.subtotal)}
           </div>
         </div>
         <div className="flex items-center justify-between sm:block">
-          <div className="label-caps">Total GST</div>
-          <div className="num text-[14px] font-medium text-[#09090B] mt-0.5 whitespace-nowrap">
+          <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+            Total GST
+          </div>
+          <div
+            className={`font-mono-tabular text-[14px] font-medium text-zinc-100 mt-0.5 whitespace-nowrap rounded px-1 -mx-1 ${
+              highlightedField === 'total_tax' ? 'ring-1 ring-sky-400 bg-sky-500/10' : ''
+            }`}
+          >
             {formatInr(invoice.total_tax)}
           </div>
         </div>
-        <div className="flex items-center justify-between sm:block sm:border-l sm:border-zinc-200 sm:pl-8">
-          <div className="label-caps">Grand Total</div>
-          <div className="num text-[17px] font-semibold text-[#09090B] mt-0.5 whitespace-nowrap">
+        <div className="flex items-center justify-between sm:block">
+          <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+            Grand Total
+          </div>
+          <div
+            className={`font-mono-tabular text-[16px] font-semibold text-zinc-100 mt-0.5 whitespace-nowrap rounded px-1 -mx-1 ${
+              highlightedField === 'grand_total' ? 'ring-1 ring-sky-400 bg-sky-500/10' : ''
+            }`}
+          >
             {formatInr(invoice.grand_total)}
           </div>
         </div>

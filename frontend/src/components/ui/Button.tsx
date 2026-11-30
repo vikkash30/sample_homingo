@@ -6,18 +6,18 @@ export type ButtonSize = 'sm' | 'md';
 
 const VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#09090B] text-white border border-transparent hover:bg-[#27272A] active:bg-[#18181B] disabled:hover:bg-[#09090B]',
+    'bg-indigo-500 text-white border border-transparent shadow-card hover:bg-indigo-600 active:bg-indigo-700 disabled:hover:bg-indigo-500',
   secondary:
-    'bg-white text-[#09090B] border border-zinc-200 hover:bg-zinc-50 hover:border-zinc-300 active:bg-zinc-100',
+    'bg-white text-[#1E1B3A] border border-zinc-200 hover:bg-zinc-50 hover:border-zinc-300 active:bg-zinc-100',
   ghost:
-    'bg-transparent text-zinc-600 border border-transparent hover:bg-zinc-100 hover:text-[#09090B]',
+    'bg-transparent text-zinc-600 border border-transparent hover:bg-zinc-100 hover:text-[#1E1B3A]',
   danger:
     'bg-[#991B1B] text-white border border-transparent hover:bg-[#B91C1C] active:bg-[#7F1D1D]',
 };
 
 const SIZES: Record<ButtonSize, string> = {
-  sm: 'h-7 px-2.5 text-[12px] gap-1.5 rounded-md',
-  md: 'h-8 px-3 text-[12px] gap-1.5 rounded-md',
+  sm: 'h-7 px-2.5 text-[12px] gap-1.5 rounded-lg',
+  md: 'h-8 px-3 text-[12px] gap-1.5 rounded-lg',
 };
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

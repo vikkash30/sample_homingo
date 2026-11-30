@@ -37,7 +37,7 @@ export function Badge({
   return (
     <span
       title={title}
-      className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[11px] font-medium leading-none whitespace-nowrap ${
+      className={`inline-flex items-center gap-1 rounded-lg border px-1.5 py-0.5 text-[11px] font-medium leading-none whitespace-nowrap ${
         mono ? 'font-mono-tabular' : ''
       } ${TONES[tone]} ${className}`}
     >

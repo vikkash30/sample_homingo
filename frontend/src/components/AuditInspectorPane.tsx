@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   AlertOctagon,
   AlertTriangle,
@@ -8,18 +8,21 @@ import {
   ChevronRight,
   Copy,
   Download,
+  Eye,
+  EyeOff,
   Scale,
   ShieldCheck,
 } from 'lucide-react';
 import { apiClient } from '../api/client';
 import type { AuditResponse } from '../types/audit';
-import { Badge, severityTone } from './ui/Badge';
-import { Button } from './ui/Button';
-import { EmptyState } from './ui/EmptyState';
+import { makeViolationKey } from './InvoiceLedgerPane';
+import { ThreeComplianceOrb, type OrbStatus } from './ThreeComplianceOrb';
 
 interface AuditInspectorPaneProps {
   audit: AuditResponse | null;
   loading: boolean;
+  selectedViolationKey: string | null;
+  onSelectViolation: (violationKey: string, fieldPath: string) => void;
 }
 
 const formatInr = (val: number) =>
@@ -28,43 +31,78 @@ const formatInr = (val: number) =>
     maximumFractionDigits: 2,
   })}`;
 
-function InspectorSkeleton() {
-  return (
-    <section className="bg-white border border-zinc-200 rounded-xl shadow-card overflow-hidden" aria-busy="true" aria-label="Loading audit">
-      <div className="p-4 border-b border-zinc-200 bg-[#FAFAFA] space-y-2.5">
-        <div className="flex justify-between items-center">
-          <div className="h-5 w-36 bg-zinc-200 rounded animate-pulse" />
-          <div className="h-6 w-24 bg-zinc-200 rounded animate-pulse" />
-        </div>
-        <div className="h-3.5 w-full bg-zinc-100 rounded animate-pulse" />
-        <div className="h-3.5 w-4/5 bg-zinc-100 rounded animate-pulse" />
-      </div>
-      <div className="p-4 space-y-3">
-        <div className="h-10 w-full bg-zinc-100 rounded-md animate-pulse" />
-        <div className="h-24 w-full bg-zinc-100 rounded-md animate-pulse" />
-      </div>
-    </section>
-  );
-}
-
-export function AuditInspectorPane({ audit, loading }: AuditInspectorPaneProps) {
-  const [expandedIdx, setExpandedIdx] = useState<Record<number, boolean>>({ 0: true });
+export function AuditInspectorPane({
+  audit,
+  loading,
+  selectedViolationKey,
+  onSelectViolation,
+}: AuditInspectorPaneProps) {
+  const [expandedKeys, setExpandedKeys] = useState<Record<string, boolean>>({});
   const [activeTab, setActiveTab] = useState<'findings' | 'dispute'>('findings');
   const [copied, setCopied] = useState(false);
-  const baseId = useId();
+  const [exportedCsv, setExportedCsv] = useState(false);
+  const [show3d, setShow3d] = useState(true);
+  const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
+  useEffect(() => {
+    if (audit && audit.violations.length > 0) {
+      const firstKey = makeViolationKey(audit.violations[0]);
+      setExpandedKeys({ [firstKey]: true });
+    } else {
+      setExpandedKeys({});
+    }
+    setActiveTab('findings');
+  }, [audit?.audit_id]);
+
+  useEffect(() => {
+    if (!selectedViolationKey) return;
+    setActiveTab('findings');
+    setExpandedKeys((prev) => ({ ...prev, [selectedViolationKey]: true }));
+    cardRefs.current[selectedViolationKey]?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'nearest',
+    });
+  }, [selectedViolationKey]);
+
+  const orbStatus: OrbStatus = loading
+    ? 'auditing'
+    : audit
+      ? audit.explanation.verdict
+      : 'idle';
 
   if (loading) {
-    return <InspectorSkeleton />;
+    return (
+      <section className="bg-zinc-900/90 border border-zinc-800 rounded-lg overflow-hidden">
+        <div className="p-4 border-b border-zinc-800 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+          <div className="sm:col-span-7 space-y-2.5 animate-pulse">
+            <div className="h-5 w-36 bg-zinc-800 rounded" />
+            <div className="h-6 w-24 bg-zinc-800 rounded" />
+            <div className="h-3.5 w-full bg-zinc-800/70 rounded" />
+          </div>
+          <div className="sm:col-span-5">
+            <ThreeComplianceOrb status="auditing" className="h-32" compact />
+          </div>
+        </div>
+        <div className="p-4 space-y-3 animate-pulse">
+          <div className="h-10 w-full bg-zinc-800/70 rounded" />
+          <div className="h-24 w-full bg-zinc-800/50 rounded" />
+        </div>
+      </section>
+    );
   }
 
   if (!audit) {
     return (
-      <section className="bg-white border border-zinc-200 rounded-xl shadow-card overflow-hidden">
-        <EmptyState
-          icon={<Scale className="w-9 h-9" strokeWidth={1.5} />}
-          title="Audit Inspector Ready"
-          description="Run an audit to inspect deterministic rule violations, statutory `[GST-Rxx]` citations, and draft a grounded vendor dispute notice."
-        />
+      <section className="bg-zinc-900/90 border border-zinc-800 rounded-lg p-5 space-y-4">
+        <ThreeComplianceOrb status="idle" className="h-32" compact />
+        <div className="flex flex-col items-center justify-center py-8 text-center">
+          <Scale className="w-8 h-8 text-zinc-500 mb-3" strokeWidth={1.5} />
+          <h2 className="text-sm font-semibold text-zinc-100">Audit Inspector Ready</h2>
+          <p className="text-[13px] text-zinc-400 mt-1 max-w-sm">
+            Run an audit to inspect deterministic rule violations, statutory [GST-Rxx] citations,
+            and draft a grounded vendor dispute notice.
+          </p>
+        </div>
       </section>
     );
   }
@@ -84,23 +122,23 @@ export function AuditInspectorPane({ audit, loading }: AuditInspectorPaneProps) 
 
   const verdictStyles = {
     SAFE_TO_FILE: {
-      bg: 'bg-[#ECFDF5]',
-      text: 'text-[#065F46]',
-      border: 'border-[#A7F3D0]',
+      bg: 'bg-emerald-500/10',
+      text: 'text-emerald-400',
+      border: 'border-emerald-500/30',
       label: 'SAFE TO FILE',
       Icon: CheckCircle2,
     },
     FIX_REQUIRED: {
-      bg: 'bg-[#FFFBEB]',
-      text: 'text-[#92400E]',
-      border: 'border-[#FDE68A]',
+      bg: 'bg-amber-500/10',
+      text: 'text-amber-400',
+      border: 'border-amber-500/30',
       label: 'FIX REQUIRED',
       Icon: AlertTriangle,
     },
     ESCALATE_TO_CA: {
-      bg: 'bg-[#FEF2F2]',
-      text: 'text-[#991B1B]',
-      border: 'border-[#FECACA]',
+      bg: 'bg-rose-500/10',
+      text: 'text-rose-400',
+      border: 'border-rose-500/30',
       label: 'ESCALATE TO CA',
       Icon: AlertOctagon,
     },
@@ -112,97 +150,120 @@ export function AuditInspectorPane({ audit, loading }: AuditInspectorPaneProps) 
     try {
       await navigator.clipboard.writeText(explanation.vendor_dispute_message);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      window.setTimeout(() => setCopied(false), 1800);
     } catch {
       // Clipboard blocked in non-HTTPS contexts
     }
   };
 
-  const findingsTabId = `${baseId}-findings-tab`;
-  const disputeTabId = `${baseId}-dispute-tab`;
-  const findingsPanelId = `${baseId}-findings-panel`;
-  const disputePanelId = `${baseId}-dispute-panel`;
-
   return (
-    <section className="bg-white border border-zinc-200 rounded-xl shadow-card overflow-hidden flex flex-col">
-      {/* Single Verdict Status Banner */}
-      <div className={`px-4 py-3.5 border-b ${verdictStyles.bg} ${verdictStyles.border}`}>
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <VerdictIcon className={`w-5 h-5 shrink-0 ${verdictStyles.text}`} strokeWidth={2} aria-hidden="true" />
-            <div className="min-w-0">
-              <div className={`text-[13px] font-bold tracking-tight ${verdictStyles.text}`}>
-                {verdictStyles.label}
+    <section className="bg-zinc-900/90 border border-zinc-800 hover:border-zinc-700 transition-colors rounded-lg overflow-hidden flex flex-col">
+      {/* Verdict Status Banner + Compact 3D Telemetry Orb */}
+      <div className={`px-4 py-3.5 border-b border-zinc-800 ${verdictStyles.bg}`}>
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+          <div className={show3d ? 'sm:col-span-7 space-y-2' : 'sm:col-span-12 space-y-2'}>
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <VerdictIcon
+                  className={`w-5 h-5 shrink-0 ${verdictStyles.text}`}
+                  strokeWidth={2}
+                />
+                <div>
+                  <div className={`text-[13px] font-bold tracking-tight ${verdictStyles.text}`}>
+                    {verdictStyles.label}
+                  </div>
+                  <div className="font-mono-tabular text-[11px] text-zinc-400">
+                    {audit.audit_id}
+                  </div>
+                </div>
               </div>
-              <div className="font-mono-tabular text-[11px] text-zinc-600 mt-0.5 truncate" title={audit.audit_id}>
-                Audit ID: {audit.audit_id}
+
+              <div className="text-right shrink-0">
+                <div className="text-[10px] font-medium uppercase tracking-wider text-zinc-400">
+                  ITC Risk
+                </div>
+                <div className={`font-mono-tabular text-base font-semibold ${verdictStyles.text}`}>
+                  {formatInr(totalRiskInr)}
+                </div>
               </div>
             </div>
+
+            <p className="text-[12px] text-zinc-200 leading-relaxed">
+              {explanation.executive_summary}
+            </p>
           </div>
 
-          <div className="text-right shrink-0">
-            <div className="label-caps">ITC Risk Exposure</div>
-            <div className={`num text-lg font-semibold ${verdictStyles.text}`}>
-              {formatInr(totalRiskInr)}
+          {show3d && (
+            <div className="sm:col-span-5">
+              <ThreeComplianceOrb status={orbStatus} className="h-32" compact />
             </div>
-          </div>
+          )}
         </div>
-
-        <p className="text-[13px] text-[#09090B] mt-2.5 leading-relaxed">{explanation.executive_summary}</p>
       </div>
 
-      {/* Telemetry & Export Bar */}
-      <div className="px-4 py-2.5 border-b border-zinc-200 bg-[#FAFAFA] flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-700">
-          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md border border-zinc-200 bg-white font-mono-tabular">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#065F46] shrink-0" aria-hidden="true" />
-            <span>{telemetryLabel}</span>
+      {/* Telemetry, 3D Toggle & Export Bar */}
+      <div className="px-4 py-2 border-b border-zinc-800 bg-zinc-950/70 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-zinc-300 min-w-0">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded border border-zinc-800 bg-zinc-900 font-mono-tabular truncate max-w-full">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+            <span className="truncate">{telemetryLabel}</span>
           </span>
           {hasLlmTokens && (
-            <span className="px-2 py-1 rounded-md border border-zinc-200 bg-white font-mono-tabular">
+            <span className="px-2 py-0.5 rounded border border-zinc-800 bg-zinc-900 font-mono-tabular whitespace-nowrap">
               ${audit.estimated_cost_usd.toFixed(5)}
             </span>
           )}
         </div>
 
-        <a
-          href={apiClient.getExportCsvUrl(audit.audit_id)}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-zinc-200 bg-white text-[12px] font-medium text-[#09090B] hover:bg-zinc-50 hover:border-zinc-300 whitespace-nowrap transition-colors duration-150"
-        >
-          <Download className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-          Export CSV
-        </a>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => setShow3d((prev) => !prev)}
+            className="inline-flex items-center gap-1 px-2 py-1 rounded border border-zinc-800 bg-zinc-900 text-[11px] font-medium text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition-colors"
+            title={show3d ? 'Hide 3D telemetry' : 'Show 3D telemetry'}
+          >
+            {show3d ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
+            <span>3D</span>
+          </button>
+
+          <a
+            href={apiClient.getExportCsvUrl(audit.audit_id)}
+            onClick={() => {
+              setExportedCsv(true);
+              window.setTimeout(() => setExportedCsv(false), 1800);
+            }}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-zinc-800 bg-zinc-900 text-[12px] font-medium text-zinc-100 hover:border-zinc-700 hover:bg-zinc-800 whitespace-nowrap transition-colors duration-150"
+          >
+            {exportedCsv ? (
+              <Check className="w-3.5 h-3.5 text-emerald-400" />
+            ) : (
+              <Download className="w-3.5 h-3.5" strokeWidth={1.75} />
+            )}
+            {exportedCsv ? 'Exported' : 'Export CSV'}
+          </a>
+        </div>
       </div>
 
       {/* Segmented Tabs */}
-      <div className="px-4 border-b border-zinc-200 flex items-center gap-1 bg-white" role="tablist" aria-label="Audit details">
+      <div className="px-4 pt-2 border-b border-zinc-800 flex items-center gap-1 bg-zinc-900/90">
         <button
           type="button"
-          role="tab"
-          id={findingsTabId}
-          aria-selected={activeTab === 'findings'}
-          aria-controls={findingsPanelId}
           onClick={() => setActiveTab('findings')}
-          className={`px-3 py-2.5 text-[13px] font-medium border-b-2 transition-colors duration-150 ${
+          className={`px-3 py-2 text-[13px] font-medium border-b-2 transition-colors duration-150 ${
             activeTab === 'findings'
-              ? 'border-[#09090B] text-[#09090B]'
-              : 'border-transparent text-zinc-500 hover:text-[#09090B]'
+              ? 'border-zinc-100 text-zinc-100'
+              : 'border-transparent text-zinc-400 hover:text-zinc-100'
           }`}
         >
-          Rule Violations{' '}
-          <span className="num text-[11px] text-zinc-500">({violations.length})</span>
+          Rule Violations ({violations.length})
         </button>
         <button
           type="button"
-          role="tab"
-          id={disputeTabId}
-          aria-selected={activeTab === 'dispute'}
-          aria-controls={disputePanelId}
           onClick={() => setActiveTab('dispute')}
-          className={`px-3 py-2.5 text-[13px] font-medium border-b-2 transition-colors duration-150 ${
+          className={`px-3 py-2 text-[13px] font-medium border-b-2 transition-colors duration-150 ${
             activeTab === 'dispute'
-              ? 'border-[#09090B] text-[#09090B]'
-              : 'border-transparent text-zinc-500 hover:text-[#09090B]'
+              ? 'border-zinc-100 text-zinc-100'
+              : 'border-transparent text-zinc-400 hover:text-zinc-100'
           }`}
         >
           Vendor Dispute Notice
@@ -212,130 +273,137 @@ export function AuditInspectorPane({ audit, loading }: AuditInspectorPaneProps) 
       {/* Tab Content */}
       <div className="p-4 space-y-3">
         {activeTab === 'findings' ? (
-          <div role="tabpanel" id={findingsPanelId} aria-labelledby={findingsTabId} className="space-y-3">
-            {violations.length === 0 ? (
-              <div className="rounded-lg border border-zinc-200 bg-[#FAFAFA] px-3.5 py-3 flex items-center justify-between gap-2 text-[12px] text-zinc-700">
-                <span className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#065F46] shrink-0" aria-hidden="true" />
-                  12/12 SQLite GST, HSN tariff, tax-routing & Decimal math checks passed.
-                </span>
-                <span className="font-mono-tabular font-semibold text-[#065F46] whitespace-nowrap">
-                  0 VIOLATIONS
-                </span>
-              </div>
-            ) : (
-              violations.map((v, idx) => {
-                const isOpen = !!expandedIdx[idx];
-                const advExp = explanation.violation_explanations.find((e) => e.rule_id === v.rule_id);
-                const panelId = `${baseId}-violation-${idx}`;
-                return (
-                  <div
-                    key={`${v.rule_id}-${idx}`}
-                    className="rounded-lg border border-zinc-200 bg-white overflow-hidden transition-shadow"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setExpandedIdx((prev) => ({ ...prev, [idx]: !prev[idx] }))}
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                      className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-zinc-50 transition-colors duration-150"
-                    >
-                      <div className="flex items-center gap-2 min-w-0">
-                        {isOpen ? (
-                          <ChevronDown className="w-4 h-4 text-zinc-500 shrink-0" aria-hidden="true" />
-                        ) : (
-                          <ChevronRight className="w-4 h-4 text-zinc-500 shrink-0" aria-hidden="true" />
-                        )}
-                        <Badge tone={severityTone(v.severity)} mono className="shrink-0">
-                          [{v.rule_id}]
-                        </Badge>
-                        <span className="text-[13px] font-medium text-[#09090B] truncate">{v.rule_title}</span>
-                        <Badge tone={severityTone(v.severity)} className="shrink-0 hidden sm:inline-flex">
-                          {v.severity}
-                        </Badge>
-                      </div>
-                      <span className="num text-[12px] font-semibold text-[#09090B] whitespace-nowrap shrink-0">
-                        {formatInr(v.financial_impact_inr)}
-                      </span>
-                    </button>
-
-                    {isOpen && (
-                      <div id={panelId} className="px-3.5 pb-3.5 pt-2 border-t border-zinc-200 bg-[#FAFAFA] space-y-2.5 text-[12px]">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          <div className="rounded-md border border-zinc-200 bg-white p-2.5">
-                            <div className="text-[10px] font-medium uppercase tracking-wider text-zinc-500">
-                              Expected Statutory Value
-                            </div>
-                            <div className="font-mono-tabular text-[#065F46] mt-0.5 break-words">
-                              {v.expected_value}
-                            </div>
-                          </div>
-                          <div className="rounded-md border border-zinc-200 bg-white p-2.5">
-                            <div className="text-[10px] font-medium uppercase tracking-wider text-zinc-500">
-                              Actual Invoice Value
-                            </div>
-                            <div className="font-mono-tabular text-[#991B1B] mt-0.5 break-words">
-                              {v.actual_value}
-                            </div>
-                          </div>
-                        </div>
-
-                        {advExp && (
-                          <div className="rounded-md border border-zinc-200 bg-white p-2.5 space-y-1.5">
-                            <div className="text-[#09090B] leading-relaxed">{advExp.summary}</div>
-                            <div className="text-zinc-600 leading-relaxed">
-                              <span className="font-semibold text-[#09090B]">Clerk Action: </span>
-                              {advExp.clerk_action}
-                            </div>
-                          </div>
-                        )}
-
-                        <div className="rounded-md border border-zinc-200 bg-white p-2.5">
-                          <div className="text-[10px] font-medium uppercase tracking-wider text-zinc-500 mb-1">
-                            Verbatim SQLite Statutory Excerpt
-                          </div>
-                          <p className="text-zinc-700 leading-relaxed">{v.legal_excerpt}</p>
-                        </div>
-
-                        {v.financial_impact_inr > 0 && (
-                          <div className="text-[11px] text-zinc-500">
-                            Financial impact:{' '}
-                            <span className="num font-semibold text-[#991B1B]">
-                              {formatInr(v.financial_impact_inr)}
-                            </span>
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                );
-              })
-            )}
-          </div>
-        ) : (
-          <div role="tabpanel" id={disputePanelId} aria-labelledby={disputeTabId} className="space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <div className="label-caps">WhatsApp / Email Correction Notice</div>
-              <Button
-                variant="primary"
-                size="sm"
-                onClick={handleCopyDispute}
-                icon={copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                aria-live="polite"
-              >
-                {copied ? 'Copied' : 'Copy Notice'}
-              </Button>
+          violations.length === 0 ? (
+            <div className="rounded-md border border-zinc-800 bg-zinc-950/80 px-3.5 py-3 flex items-center justify-between gap-2 text-[12px] text-zinc-300">
+              <span>12/12 SQLite GST, HSN tariff, tax-routing & Decimal math checks passed.</span>
+              <span className="font-mono-tabular font-semibold text-emerald-400 whitespace-nowrap">
+                0 VIOLATIONS
+              </span>
             </div>
-            <pre className="whitespace-pre-wrap break-words font-sans text-[13px] leading-relaxed text-[#09090B] bg-[#FAFAFA] border border-zinc-200 rounded-lg p-3.5 max-h-[420px] overflow-y-auto scroll-thin">
+          ) : (
+            violations.map((v, idx) => {
+              const vKey = makeViolationKey(v);
+              const isOpen = !!expandedKeys[vKey];
+              const isHighlighted = selectedViolationKey === vKey;
+              const advExp = explanation.violation_explanations.find(
+                (e) => e.rule_id === v.rule_id,
+              );
+              return (
+                <div
+                  key={`${vKey}-${idx}`}
+                  ref={(el) => {
+                    cardRefs.current[vKey] = el;
+                  }}
+                  className={`rounded-md border bg-zinc-950/70 overflow-hidden transition-all duration-150 ${
+                    isHighlighted
+                      ? 'border-sky-400 ring-1 ring-sky-400/50'
+                      : 'border-zinc-800 hover:border-zinc-700'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setExpandedKeys((prev) => ({ ...prev, [vKey]: !prev[vKey] }));
+                      onSelectViolation(vKey, v.field_path);
+                    }}
+                    className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-zinc-900 transition-colors duration-150"
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      {isOpen ? (
+                        <ChevronDown className="w-4 h-4 text-zinc-400 shrink-0" />
+                      ) : (
+                        <ChevronRight className="w-4 h-4 text-zinc-400 shrink-0" />
+                      )}
+                      <span
+                        className={`font-mono-tabular text-[11px] font-semibold px-1.5 py-0.5 rounded border whitespace-nowrap shrink-0 ${
+                          v.severity === 'CRITICAL'
+                            ? 'bg-rose-500/10 text-rose-400 border-rose-500/30'
+                            : 'bg-amber-500/10 text-amber-400 border-amber-500/30'
+                        }`}
+                      >
+                        [{v.rule_id}]
+                      </span>
+                      <span className="text-[13px] font-medium text-zinc-100 truncate">
+                        {v.rule_title}
+                      </span>
+                    </div>
+                    <span className="font-mono-tabular text-[12px] font-semibold text-zinc-100 whitespace-nowrap shrink-0">
+                      {formatInr(v.financial_impact_inr)}
+                    </span>
+                  </button>
+
+                  {isOpen && (
+                    <div className="px-3.5 pb-3.5 pt-2.5 border-t border-zinc-800 bg-zinc-950 space-y-2.5 text-[12px]">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div className="rounded border border-zinc-800 bg-zinc-900/90 p-2">
+                          <div className="text-[10px] font-medium uppercase tracking-wider text-zinc-500">
+                            Expected Statutory Value
+                          </div>
+                          <div className="font-mono-tabular text-emerald-400 mt-0.5 break-words">
+                            {v.expected_value}
+                          </div>
+                        </div>
+                        <div className="rounded border border-zinc-800 bg-zinc-900/90 p-2">
+                          <div className="text-[10px] font-medium uppercase tracking-wider text-zinc-500">
+                            Actual Invoice Value
+                          </div>
+                          <div className="font-mono-tabular text-rose-400 mt-0.5 break-words">
+                            {v.actual_value}
+                          </div>
+                        </div>
+                      </div>
+
+                      {advExp && (
+                        <div className="rounded border border-zinc-800 bg-zinc-900/90 p-2.5 space-y-1">
+                          <div className="text-zinc-200">{advExp.summary}</div>
+                          <div className="text-zinc-400">
+                            <span className="font-semibold text-zinc-100">Clerk Action: </span>
+                            {advExp.clerk_action}
+                          </div>
+                        </div>
+                      )}
+
+                      <div className="rounded border border-zinc-800 bg-zinc-900/90 p-2.5">
+                        <div className="text-[10px] font-medium uppercase tracking-wider text-zinc-500 mb-1">
+                          Verbatim SQLite Statutory Excerpt
+                        </div>
+                        <p className="text-zinc-300 leading-relaxed">{v.legal_excerpt}</p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })
+          )
+        ) : (
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+                WhatsApp / Email Correction Notice
+              </div>
+              <button
+                type="button"
+                onClick={handleCopyDispute}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-indigo-500 text-white text-[12px] font-semibold shadow-card hover:bg-zinc-200 transition-colors duration-150"
+              >
+                {copied ? (
+                  <Check className="w-3.5 h-3.5 text-emerald-600" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5" />
+                )}
+                {copied ? 'Copied' : 'Copy Dispute Letter'}
+              </button>
+            </div>
+            <pre className="whitespace-pre-wrap font-sans text-[13px] leading-relaxed text-zinc-200 bg-zinc-950 border border-zinc-800 rounded-md p-3.5">
               {explanation.vendor_dispute_message}
             </pre>
             {explanation.cited_rule_ids.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-zinc-600">
-                <span className="font-medium">Grounded Citations:</span>
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-zinc-400">
+                <span>Grounded Citations:</span>
                 {explanation.cited_rule_ids.map((rid) => (
                   <span
                     key={rid}
-                    className="font-mono-tabular px-1.5 py-0.5 rounded-md border border-zinc-200 bg-white text-[#09090B]"
+                    className="font-mono-tabular px-1.5 py-0.5 rounded border border-zinc-800 bg-zinc-950 text-zinc-200"
                   >
                     {rid}
                   </span>
