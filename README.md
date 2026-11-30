@@ -36,7 +36,7 @@ Production-grade Indian B2B GST & Supplier Invoice Compliance Workstation built 
 +-----------------------------------------------------------------------------+
 ```
 
-## Setup Instructions
+## Setup Instructions....
 
 ### 1. Environment Configuration
 ```bash
